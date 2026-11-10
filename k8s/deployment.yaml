@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: neuralshield-deployment
+  labels:
+    app: neuralshield
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: neuralshield
+  template:
+    metadata:
+      labels:
+        app: neuralshield
+    spec:
+      containers:
+      - name: neuralshield-app
+        image: neuralshield-ai:v2
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8501
