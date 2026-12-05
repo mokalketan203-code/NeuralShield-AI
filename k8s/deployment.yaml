@@ -20,3 +20,10 @@ spec:
         imagePullPolicy: Never
         ports:
         - containerPort: 8501
+volumeMounts:
+  - name: scan-data
+    mountPath: /app/data
+volumes:
+  - name: scan-data
+    persistentVolumeClaim:
+      claimName: neuralshield-data-pvc
